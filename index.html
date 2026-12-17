@@ -2,6 +2,8 @@
 <html lang="fr" data-theme="light">
 <head>
 <meta charset="UTF-8">
+<script>/* Ouvert dans Orbite (lanceur d'applications) : les liens vers Orbite sont masqués. */try{if(window.self!==window.top)document.documentElement.classList.add("dans-orbite")}catch(e){document.documentElement.classList.add("dans-orbite")}</script>
+<style>.dans-orbite .efa,.dans-orbite .xsim--orbite,.dans-orbite .pont,.dans-orbite .mj-sig__app[href*="workers.dev"],.dans-orbite li:has(> a[href*="workers.dev"]){display:none!important}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Simulateur de crédit en Dinar Tunisien</title>
 <meta name="description" content="Simulez votre crédit en dinars tunisiens : mensualité, coût des intérêts, tableau d'amortissement, capacité d'emprunt et comparaison de scénarios.">
@@ -13,8 +15,8 @@
 <meta property="og:title" content="Simulateur de crédit en Dinar Tunisien">
 <meta property="og:description" content="Mensualité, TEG et tableau d'amortissement en temps réel. Taux fixe ou TMM + marge, assurance, remboursement anticipé, exports PDF et Excel. Gratuit, installable, en français et en arabe.">
 <meta property="og:url" content="https://mohamed-ja.github.io/simulateur-credit/">
-<meta property="og:image" content="https://mohamed-ja.github.io/simulateur-credit/apercu-linkedin.jpg">
-<meta property="og:image:secure_url" content="https://mohamed-ja.github.io/simulateur-credit/apercu-linkedin.jpg">
+<meta property="og:image" content="https://mohamed-ja.github.io/simulateur-credit/apercu-linkedin-2026-10-03.jpg">
+<meta property="og:image:secure_url" content="https://mohamed-ja.github.io/simulateur-credit/apercu-linkedin-2026-10-03.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1254">
@@ -25,7 +27,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Simulateur de crédit en Dinar Tunisien">
 <meta name="twitter:description" content="Mensualité, TEG et tableau d'amortissement en temps réel. Gratuit, installable, en français et en arabe.">
-<meta name="twitter:image" content="https://mohamed-ja.github.io/simulateur-credit/apercu-linkedin.jpg">
+<meta name="twitter:image" content="https://mohamed-ja.github.io/simulateur-credit/apercu-linkedin-2026-10-03.jpg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -2071,39 +2073,8 @@ html { overscroll-behavior-y: none; }
 @media (prefers-reduced-motion: reduce) {
   dialog.dlg[open], dialog.dlg.fermeture { animation: none; }
 }
-/* =====================================================================
-   Lien vers le simulateur d'assurance vie
-   ===================================================================== */
-.av-vitrine {
-  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px;
-  margin: 32px 0 8px; padding: 20px 22px; border-radius: var(--radius-lg); text-decoration: none; color: var(--text);
-  background: var(--surface); border: 1px solid var(--border);
-  transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
-}
-.av-aura { display: none; }
+/* Lien de la barre latérale vers les autres simulateurs */
 .av-logo { width: 52px; height: 52px; flex: none; border-radius: 12px; }
-.av-texte { display: grid; gap: 3px; min-width: 0; }
-.av-sur { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; }
-.av-titre { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
-.av-desc { font-size: 14px; color: var(--text-2); max-width: 64ch; }
-.av-puces { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; }
-.av-puces span { font-size: 12.5px; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
-.av-puces span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #4f46e5; }
-.av-cta {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: var(--radius); flex: none;
-  font-weight: 600; font-size: 14px; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong);
-  transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
-}
-.av-cta .ico { transition: transform 200ms var(--ease); }
-html[dir="rtl"] .av-cta .ico { transform: scaleX(-1); }
-.av-vitrine:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
-.av-vitrine:active .av-cta { transform: scale(0.97); }
-@media (hover: hover) and (pointer: fine) {
-  .av-vitrine:hover { border-color: var(--border-strong); }
-  .av-vitrine:hover .av-cta { background: var(--surface-2); }
-  .av-vitrine:hover .av-cta .ico { transform: translate(2px, -2px); }
-  html[dir="rtl"] .av-vitrine:hover .av-cta .ico { transform: scaleX(-1) translate(2px, -2px); }
-}
 .nl-av { margin-bottom: 8px; padding: 6px 8px; border-radius: var(--radius); background: none; border: 1px solid var(--border); text-decoration: none; }
 .nl-av .nl-av-ico { width: 28px; height: 28px; background: none; box-shadow: none; padding: 0; }
 .nl-av .av-logo { width: 28px; height: 28px; border-radius: 7px; }
@@ -2115,12 +2086,116 @@ html[dir="rtl"] .nl-av-fl { transform: scaleX(-1); }
 .nav-lat.rail .nl-av { padding: 6px 0; border-color: transparent; }
 .nav-lat.rail .nl-av-fl { display: none; }
 @media (hover: hover) and (pointer: fine) { .nl-av:hover { background: var(--surface-2); } .nl-av:hover .nl-av-fl { transform: translate(2px, -2px); } }
-@media (max-width: 720px) {
-  .av-vitrine { grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding: 16px; }
-  .av-logo { width: 44px; height: 44px; border-radius: 10px; }
-  .av-cta { grid-column: 1 / -1; justify-content: center; }
+@media print { .nl-av { display: none !important; } }
+/* ---- Signature commune aux simulateurs de Mohamed Aziz Jaouadi (bloc identique dans les quatre applications) ---- */
+.mj-sig { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
+  width: 100%; margin: 16px 0 0; padding: 12px 14px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, .1);
+  background: linear-gradient(120deg, #0b1024, #111a3a 60%, #0b1024); color: #e8ecff; font-size: 14px; line-height: 1.4; text-align: start; }
+.mj-sig *, .mj-sig *::before { box-sizing: border-box; }
+.mj-sig__auteur { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 10px 4px 4px; border-radius: 14px;
+  color: inherit; text-decoration: none; transition: background-color .2s ease; }
+.mj-sig__mono { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px; color: #fff;
+  font-size: 14px; font-weight: 800; letter-spacing: .02em; background: linear-gradient(135deg, #14b8a6, #6366f1 55%, #c026d3);
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .5); }
+.mj-sig__txt { display: grid; gap: 1px; min-width: 0; }
+.mj-sig__lab { font-size: 12px; font-weight: 500; color: #b4bde0; }
+.mj-sig__nom { font-size: 15px; font-weight: 700; color: #fff; white-space: nowrap; }
+.mj-sig__in { width: 20px; height: 20px; flex: none; color: #8ab8ff; }
+.mj-sig__nav { min-width: 0; }
+.mj-sig__apps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.mj-sig__app { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .16); color: #dfe5ff; font-size: 13px; font-weight: 600; text-decoration: none;
+  transition: border-color .2s ease, background-color .2s ease; }
+.mj-sig__app::before { content: ""; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--mj-c, #94a3b8); }
+.mj-sig__app[aria-current="page"] { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .34); color: #fff; }
+.mj-sig a:focus-visible { outline: 2px solid #a5b4fc; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .mj-sig__auteur:hover { background: rgba(255, 255, 255, .06); }
+  .mj-sig__app:hover { border-color: var(--mj-c, #94a3b8); background: rgba(255, 255, 255, .06); }
 }
-@media print { .av-vitrine, .nl-av { display: none !important; } }
+@media (max-width: 600px) { .mj-sig { flex-direction: column; align-items: stretch; } .mj-sig__apps { justify-content: flex-start; } }
+@media (prefers-reduced-motion: reduce) { .mj-sig__auteur, .mj-sig__app { transition: none; } }
+@media print { .mj-sig { display: none !important; } }
+/* ---- Les autres simulateurs (bloc commun aux trois applications) ---- */
+@property --xs-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.xsim { position: relative; isolation: isolate; margin: 30px 0 10px; padding: 26px; border-radius: 28px; color: #eef2ff; overflow: hidden;
+  background: radial-gradient(120% 140% at 0% 0%, #1c1f4a 0%, #0d1130 46%, #0a0d24 100%);
+  box-shadow: 0 34px 70px -38px rgba(30, 27, 75, .95), inset 0 1px 0 rgba(255, 255, 255, .08); }
+.xsim::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .55;
+  background-image: linear-gradient(rgba(148, 163, 255, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 255, .07) 1px, transparent 1px);
+  background-size: 34px 34px; -webkit-mask-image: radial-gradient(90% 80% at 50% 0%, #000 30%, transparent 85%); mask-image: radial-gradient(90% 80% at 50% 0%, #000 30%, transparent 85%); }
+.xsim::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--xs-a), rgba(129, 140, 248, .15), rgba(56, 189, 248, .85), rgba(192, 132, 252, .9), rgba(244, 114, 182, .6), rgba(129, 140, 248, .15) 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: xs-tour 8s linear infinite; }
+@keyframes xs-tour { to { --xs-a: 360deg; } }
+.xsim-orbe { position: absolute; z-index: -1; width: 320px; height: 320px; border-radius: 50%; inset-inline-end: -90px; top: -170px; filter: blur(14px); pointer-events: none;
+  background: radial-gradient(circle, rgba(99, 102, 241, .55), rgba(56, 189, 248, .18) 45%, transparent 68%); animation: xs-flotte 10s ease-in-out infinite alternate; }
+@keyframes xs-flotte { to { transform: translate(-50px, 40px) scale(1.12); } }
+.xsim-tete { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.xsim-sur { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #a5b4fc; }
+.xsim-sur::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 0 4px rgba(56, 189, 248, .18), 0 0 14px #38bdf8; animation: xs-pouls 2.4s ease-in-out infinite; }
+@keyframes xs-pouls { 50% { box-shadow: 0 0 0 7px rgba(56, 189, 248, .05), 0 0 20px #38bdf8; } }
+.xsim-titre { font-family: var(--font-display, inherit); margin: 6px 0 0; font-size: clamp(21px, 2.6vw, 27px); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; color: #fff; }
+.xsim-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.xsim-carte { --c1: #6366f1; --c2: #c026d3; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px;
+  padding: 18px; border-radius: 20px; text-decoration: none; color: inherit; background: linear-gradient(150deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .025));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09), 0 18px 34px -24px rgba(0, 0, 0, .8); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: transform 420ms cubic-bezier(.22, 1, .36, 1), box-shadow 420ms cubic-bezier(.22, 1, .36, 1), background 420ms; }
+.xsim-carte::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: .55; transition: opacity 420ms;
+  background: linear-gradient(130deg, var(--c1), transparent 45%, var(--c2));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.xsim-carte::after { content: ""; position: absolute; inset: -40% -60%; z-index: -1; pointer-events: none; opacity: 0; transform: translateX(-60%);
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .16) 50%, transparent 60%); transition: transform 900ms cubic-bezier(.22, 1, .36, 1), opacity 300ms; }
+.xsim-halo { position: absolute; z-index: -1; width: 180px; height: 180px; border-radius: 50%; inset-inline-start: -50px; top: -70px; pointer-events: none; opacity: .5;
+  background: radial-gradient(circle, var(--c1), transparent 65%); filter: blur(18px); transition: opacity 420ms, transform 600ms cubic-bezier(.22, 1, .36, 1); }
+.xsim-logo { width: 58px; height: 58px; flex: none; border-radius: 17px; box-shadow: 0 14px 28px -12px var(--c1), 0 0 0 1px rgba(255, 255, 255, .16); transition: transform 520ms cubic-bezier(.22, 1, .36, 1); }
+.xsim-txt { display: grid; gap: 4px; min-width: 0; }
+.xsim-txt strong { font-size: 16.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.25; color: #fff; }
+.xsim-txt span { font-size: 13.5px; line-height: 1.45; color: rgba(226, 232, 255, .78); }
+.xsim-fleche { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 50%; color: #fff;
+  background: linear-gradient(140deg, var(--c1), var(--c2)); box-shadow: 0 10px 22px -10px var(--c2), inset 0 1px 0 rgba(255, 255, 255, .3);
+  transition: transform 360ms cubic-bezier(.22, 1, .36, 1); }
+.xsim-fleche svg { width: 19px; height: 19px; transition: transform 360ms cubic-bezier(.22, 1, .36, 1); }
+[dir="rtl"] .xsim-fleche svg { transform: scaleX(-1); }
+[dir="rtl"] .xsim-sur { letter-spacing: 0; }
+.xsim-carte:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 3px; }
+.xsim-carte:active { transform: scale(.985); }
+.xsim--credit { --c1: #a855f7; --c2: #ec4899; }
+.xsim--vie { --c1: #6366f1; --c2: #c026d3; }
+.xsim--auto { --c1: #3b82f6; --c2: #22d3ee; }
+.xsim--salaire { --c1: #14b8a6; --c2: #3b82f6; }
+.xsim--orbite { --c1: #12B76A; --c2: #7A5AF8; }
+/* Nombre impair de cartes : la dernière occupe toute la largeur */
+@media (min-width: 761px) { .xsim-grille > .xsim-carte:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (hover: hover) and (pointer: fine) {
+  .xsim-carte:hover { transform: translateY(-4px); background: linear-gradient(150deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .04)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 26px 44px -24px var(--c1); }
+  .xsim-carte:hover::before { opacity: 1; }
+  .xsim-carte:hover::after { opacity: 1; transform: translateX(60%); }
+  .xsim-carte:hover .xsim-halo { opacity: .85; transform: scale(1.25); }
+  .xsim-carte:hover .xsim-logo { transform: rotate(-6deg) scale(1.06); }
+  .xsim-carte:hover .xsim-fleche { transform: scale(1.08); }
+  .xsim-carte:hover .xsim-fleche svg { transform: translate(2px, -2px); }
+  [dir="rtl"] .xsim-carte:hover .xsim-fleche svg { transform: scaleX(-1) translate(2px, -2px); }
+}
+@media (max-width: 760px) {
+  .xsim { padding: 20px 16px; border-radius: 24px; }
+  .xsim-grille { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .xsim-carte { gap: 14px; padding: 15px; }
+  .xsim-sur { font-size: 11px; letter-spacing: .1em; }
+  .xsim-logo { width: 50px; height: 50px; border-radius: 15px; }
+  .xsim-fleche { width: 38px; height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) { .xsim::after, .xsim-orbe, .xsim-sur::before { animation: none; } .xsim-carte, .xsim-carte::after, .xsim-logo, .xsim-fleche, .xsim-halo { transition: none; } }
+@media print { .xsim { display: none !important; } }
+
+/* Bande « Espace Finances TN » : invitation à créer son espace personnel */
+.efa { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 14px; padding: 8px 16px; background: #0A0C0F; color: #EDF0F4; border-bottom: 1px solid #262C35; font: 500 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; position: relative; z-index: 5; }
+.efa__badge { font-size: 12px; font-weight: 700; color: #04140F; background: #5BEBC0; padding: 2px 9px; border-radius: 999px; }
+.efa__lien { display: inline-flex; align-items: center; min-height: 32px; color: #5BEBC0; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.efa__lien:hover { color: #8FF5D6; }
+.efa__lien:focus-visible { outline: 2px solid #8FF5D6; outline-offset: 2px; border-radius: 4px; }
+.efa__cache { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media print { .efa { display: none; } }
 
 /* =====================================================================
    Banque sobre : couche finale
@@ -2374,6 +2449,43 @@ dialog.dlg::backdrop { background: rgba(8, 14, 22, 0.48); -webkit-backdrop-filte
 .amort td.int { color: var(--c-interet-texte); }
 :root[data-theme="dark"] .amort td.int { color: var(--c-interet-texte); }
 
+/* Les autres simulateurs : cartes blanches et filets, sans halo ni reflet animé.
+   (Le bloc commun reste intact plus haut ; seule son apparence est reprise ici.) */
+.xsim { margin: 36px 0 8px; padding: 0; border-radius: 0; color: var(--text); background: none; box-shadow: none; overflow: visible; }
+.xsim::before, .xsim::after, .xsim-orbe, .xsim-halo, .xsim-carte::before, .xsim-carte::after { display: none; }
+.xsim-tete { margin-bottom: 14px; }
+.xsim-sur { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; text-transform: none; }
+.xsim-sur::before { display: none; }
+.xsim-titre { color: var(--text); font-size: 20px; font-weight: 700; letter-spacing: -0.015em; margin-top: 2px; }
+.xsim-grille { gap: 12px; }
+.xsim-carte {
+  gap: 14px; padding: 16px; border-radius: var(--radius-lg); color: var(--text);
+  background: var(--surface); border: 1px solid var(--border); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+}
+.xsim-logo { width: 44px; height: 44px; border-radius: 10px; box-shadow: none; transition: none; }
+.xsim-txt strong { color: var(--text); font-size: 15px; font-weight: 700; }
+.xsim-txt span { color: var(--muted); font-size: 13.5px; }
+.xsim-fleche { width: 34px; height: 34px; color: var(--text-2); background: none; border: 1px solid var(--border-strong); box-shadow: none; transition: background-color 160ms var(--ease); }
+.xsim-fleche svg { width: 16px; height: 16px; transition: transform 200ms var(--ease); }
+.xsim-carte:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.xsim-carte:active { transform: scale(0.99); }
+@media (hover: hover) and (pointer: fine) {
+  .xsim-carte:hover { transform: none; border-color: var(--border-strong); background: var(--surface); box-shadow: none; }
+  .xsim-carte:hover .xsim-logo { transform: none; }
+  .xsim-carte:hover .xsim-fleche { transform: none; background: var(--surface-2); }
+}
+@media (max-width: 760px) { .xsim { padding: 0; } .xsim-carte { padding: 14px; } .xsim-logo { width: 40px; height: 40px; } }
+
+/* Signature commune : bandeau d'encre uni */
+.mj-sig { margin-top: 18px; border-radius: var(--radius-lg); background: var(--kpi-fort); border: 1px solid var(--kpi-fort); }
+:root[data-theme="dark"] .mj-sig { border-color: var(--border-strong); }
+.mj-sig__mono { border-radius: 8px; background: rgba(255, 255, 255, 0.1); box-shadow: none; color: #fff; font-weight: 700; }
+.mj-sig__auteur { border-radius: var(--radius); }
+.mj-sig__app { border-radius: var(--radius); }
+.mj-sig a:focus-visible { outline-color: #7fd3ae; }
+.mj-sig__app[aria-current="page"] { --mj-c: #4cbf94 !important; }
+
 /* Écran vide */
 .empty { border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); background: none; min-height: 380px; }
 .empty-art { width: 160px; height: 112px; margin-bottom: 20px; }
@@ -2395,6 +2507,7 @@ dialog.dlg::backdrop { background: rgba(8, 14, 22, 0.48); -webkit-backdrop-filte
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 </head>
 <body>
+<aside class="efa" aria-label="Orbite"><span class="efa__badge" data-t="Nouveau">Nouveau</span><span data-t="Orbite : salaire, crédit, impôt et retraite en Tunisie, au même endroit.">Orbite : salaire, crédit, impôt et retraite en Tunisie, au même endroit.</span><a class="efa__lien" href="https://espace-finances-tn.jaouadimohamedaziz.workers.dev/" target="_blank" rel="noopener"><span data-t="Découvrir Orbite">Découvrir Orbite</span><span class="efa__cache" data-t="(nouvel onglet)">(nouvel onglet)</span></a></aside>
 
 <!-- Icônes -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2440,6 +2553,9 @@ dialog.dlg::backdrop { background: rgba(8, 14, 22, 0.48); -webkit-backdrop-filte
     <symbol id="i-trend" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-amort" viewBox="0 0 24 24"><path d="M5 5v14h14"/><path d="M8 8c3 .5 6 3.5 8.5 8"/><circle cx="16.6" cy="16" r=".75"/></symbol>
+    <symbol id="i-voiture" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+    <symbol id="i-pousse" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
     <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3 21l1.65-4.8A9 9 0 1 1 8 19.4z"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></symbol>
     <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
@@ -2472,7 +2588,7 @@ dialog.dlg::backdrop { background: rgba(8, 14, 22, 0.48); -webkit-backdrop-filte
     </button>
     <a class="brand" href="#" aria-label="Simulateur de crédit, accueil" data-t-aria-label="Simulateur de crédit, accueil">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M5 5v14h14"/><path d="M8 8c3 .5 6 3.5 8.5 8"/><circle cx="16.6" cy="16" r=".75"/></svg>
       </span>
       <span class="brand-name"><span data-t="Simulateur de crédit">Simulateur de crédit</span> <span class="brand-tag" data-t="TND" translate="no">TND</span></span>
       <span class="brand-agence" id="brand-agence" hidden></span>
@@ -2557,22 +2673,59 @@ dialog.dlg::backdrop { background: rgba(8, 14, 22, 0.48); -webkit-backdrop-filte
   <section class="scenario" id="scenario-a" role="tabpanel" aria-labelledby="tab-a"></section>
   <section class="scenario" id="scenario-b" role="tabpanel" aria-labelledby="tab-b" hidden></section>
 
-  <a class="av-vitrine" href="https://mohamed-ja.github.io/simulateur-assurance-vie/" target="_blank" rel="noopener" aria-describedby="av-desc">
-    <span class="av-aura" aria-hidden="true"></span>
-    <svg class="av-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="av-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#c026d3"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#av-g)"/><g fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 54s16-8 16-20V20l-16-6-16 6v14c0 12 16 20 16 20z"/><path d="m25 33 5 5 9-9"/></g></svg>
-    <span class="av-texte">
-      <span class="av-sur" data-t="Une autre application de Mohamed Aziz Jaouadi">Une autre application de Mohamed Aziz Jaouadi</span>
-      <strong class="av-titre" data-t="Simulateur Assurance Vie et CEA">Simulateur Assurance Vie et CEA</strong>
-      <span class="av-desc" id="av-desc" data-t="Économie d'impôt, montant optimal à investir, projection du capital et rachat anticipé, en dinars tunisiens.">Économie d'impôt, montant optimal à investir, projection du capital et rachat anticipé, en dinars tunisiens.</span>
-      <span class="av-puces"><span data-t="Économie d'impôt">Économie d'impôt</span><span data-t="Projection du capital">Projection du capital</span><span data-t="Rapport PDF">Rapport PDF</span></span>
-    </span>
-    <span class="av-cta"><span data-t="Ouvrir">Ouvrir</span><svg class="ico"><use href="#i-externe"/></svg></span>
-  </a>
+  <section class="xsim" aria-labelledby="xsim-titre">
+    <span class="xsim-orbe" aria-hidden="true"></span>
+    <div class="xsim-tete"><div><span class="xsim-sur" data-t="Du même auteur · gratuits et installables">Du même auteur · gratuits et installables</span><h2 class="xsim-titre" id="xsim-titre" data-t="Les autres simulateurs">Les autres simulateurs</h2></div></div>
+    <div class="xsim-grille">
+      <a class="xsim-carte xsim--orbite" href="https://espace-finances-tn.jaouadimohamedaziz.workers.dev/capacite-credit-tunisie" target="_blank" rel="noopener">
+        <span class="xsim-halo" aria-hidden="true"></span>
+        <svg class="xsim-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="xsim-credit-orbite-1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#12B76A"/><stop offset=".55" stop-color="#2F5BEA"/><stop offset="1" stop-color="#7A5AF8"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0A0D16"/><ellipse cx="32" cy="32" rx="21.5" ry="9" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.6" transform="rotate(34 32 32)"/><ellipse cx="32" cy="32" rx="21.5" ry="9" fill="none" stroke="url(#xsim-credit-orbite-1)" stroke-width="2.6" transform="rotate(-30 32 32)"/><circle cx="13.6" cy="42.6" r="3.6" fill="#12B76A"/><circle cx="50.4" cy="21.4" r="3.6" fill="#7A5AF8"/><circle cx="32" cy="32" r="6.6" fill="#fff"/></svg>
+        <span class="xsim-txt"><strong data-t="Orbite : capacité d'emprunt en Tunisie">Orbite : capacité d'emprunt en Tunisie</strong><span data-t="Combien la banque peut vous prêter avec votre salaire, et votre dossier banque en PDF.">Combien la banque peut vous prêter avec votre salaire, et votre dossier banque en PDF.</span></span>
+        <span class="xsim-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+      </a>
+
+      <a class="xsim-carte xsim--vie" href="https://mohamed-ja.github.io/simulateur-assurance-vie/" target="_blank" rel="noopener">
+        <span class="xsim-halo" aria-hidden="true"></span>
+        <svg class="xsim-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="xsim-titre-vie" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#c026d3"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#xsim-titre-vie)"/><g fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(32 32) scale(2.3) translate(-12 -12.5)"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></g></svg>
+        <span class="xsim-txt"><strong data-t="Simulateur Assurance Vie et CEA">Simulateur Assurance Vie et CEA</strong><span data-t="Économie d'impôt, montant optimal à investir et projection du capital.">Économie d'impôt, montant optimal à investir et projection du capital.</span></span>
+        <span class="xsim-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+      </a>
+      <a class="xsim-carte xsim--auto" href="https://mohamed-ja.github.io/simulateur-Assurance-Automobile/" target="_blank" rel="noopener">
+        <span class="xsim-halo" aria-hidden="true"></span>
+        <svg class="xsim-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="xsim-titre-auto" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f5bea"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#xsim-titre-auto)"/><g fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(32 32) scale(2.35) translate(-12 -12.5)"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></g></svg>
+        <span class="xsim-txt"><strong data-t="Simulateur Assurance Automobile">Simulateur Assurance Automobile</strong><span data-t="Prime détaillée par garantie, offre imprimable et constat amiable.">Prime détaillée par garantie, offre imprimable et constat amiable.</span></span>
+        <span class="xsim-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+      </a>
+      <a class="xsim-carte xsim--salaire" href="https://mohamed-ja.github.io/portail-rh/calculateur-salaire/" target="_blank" rel="noopener">
+        <span class="xsim-halo" aria-hidden="true"></span>
+        <svg class="xsim-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="xsim-titre-salaire" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d9488"/><stop offset=".6" stop-color="#0891b2"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#xsim-titre-salaire)"/><g fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(32 32) scale(2.4) translate(-12 -12)"><path d="M4 9h14l-3.5-3.5"/><path d="M20 15H6l3.5 3.5"/></g></svg>
+        <span class="xsim-txt"><strong data-t="Calculateur de salaire brut ⇄ net">Calculateur de salaire brut ⇄ net</strong><span data-t="CNSS ou CNRPS, IRPP et CSS : du brut au net et inversement.">CNSS ou CNRPS, IRPP et CSS : du brut au net et inversement.</span></span>
+        <span class="xsim-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+      </a>
+    </div>
+  </section>
 
   <footer class="foot">
     <span data-t="Calculs indicatifs : taux mensuel = taux annuel ÷ 12, montants arrondis au millime à chaque échéance.">Calculs indicatifs : taux mensuel = taux annuel ÷ 12, montants arrondis au millime à chaque échéance.</span>
-    <span>© <span id="annee-courante"></span> · <a href="https://www.linkedin.com/in/mohamed-aziz-jaouadi-%D9%85%D8%AD%D9%85%D8%AF-%D8%B9%D8%B2%D9%8A%D8%B2-%D8%A7%D9%84%D8%AC%D9%88%D8%A7%D8%AF%D9%8A-%C2%AEpsm-i-%C2%AEpspo-l-%C2%AEistqb-851009115/" target="_blank" rel="noopener noreferrer">Mohamed Aziz Jaouadi</a></span>
+    <span>© <span id="annee-courante"></span></span>
   </footer>
+  <!-- Signature commune aux simulateurs de Mohamed Aziz Jaouadi -->
+  <div class="mj-sig">
+    <a class="mj-sig__auteur" href="https://www.linkedin.com/in/mohamed-aziz-jaouadi-%D9%85%D8%AD%D9%85%D8%AF-%D8%B9%D8%B2%D9%8A%D8%B2-%D8%A7%D9%84%D8%AC%D9%88%D8%A7%D8%AF%D9%8A-%C2%AEpsm-i-%C2%AEpspo-l-%C2%AEistqb-851009115/" target="_blank" rel="noopener" aria-label="Application développée par Mohamed Aziz Jaouadi : profil LinkedIn (nouvel onglet)" data-t-aria-label="Application développée par Mohamed Aziz Jaouadi : profil LinkedIn (nouvel onglet)">
+      <span class="mj-sig__mono" aria-hidden="true">MJ</span>
+      <span class="mj-sig__txt" aria-hidden="true"><span class="mj-sig__lab" data-t="Application développée par">Application développée par</span><span class="mj-sig__nom" translate="no">Mohamed Aziz Jaouadi</span></span>
+      <svg class="mj-sig__in" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+    </a>
+    <nav class="mj-sig__nav" aria-label="Simulateurs du même auteur" data-t-aria-label="Simulateurs du même auteur">
+      <ul class="mj-sig__apps">
+        <li><a class="mj-sig__app" style="--mj-c: #7A5AF8" href="https://espace-finances-tn.jaouadimohamedaziz.workers.dev/" target="_blank" rel="noopener" translate="no">Orbite</a></li>
+                <li><a class="mj-sig__app" style="--mj-c: #a855f7" href="https://mohamed-ja.github.io/simulateur-credit/" aria-current="page" data-t="Crédit">Crédit</a></li>
+        <li><a class="mj-sig__app" style="--mj-c: #6366f1" href="https://mohamed-ja.github.io/simulateur-assurance-vie/" target="_blank" rel="noopener" data-t="Assurance vie">Assurance vie</a></li>
+        <li><a class="mj-sig__app" style="--mj-c: #3b82f6" href="https://mohamed-ja.github.io/simulateur-Assurance-Automobile/" target="_blank" rel="noopener" data-t="Assurance auto">Assurance auto</a></li>
+        <li><a class="mj-sig__app" style="--mj-c: #14b8a6" href="https://mohamed-ja.github.io/portail-rh/calculateur-salaire/" target="_blank" rel="noopener" data-t="Salaire brut ⇄ net">Salaire brut ⇄ net</a></li>
+      </ul>
+    </nav>
+  </div>
 </main>
 </div>
 <div class="nl-fond" id="nl-fond" aria-hidden="true"></div>
@@ -2582,6 +2735,29 @@ dialog.dlg::backdrop { background: rgba(8, 14, 22, 0.48); -webkit-backdrop-filte
 <script>
 /* Traduction arabe de l'interface (clé : texte français) */
 var AR = {
+  "Les autres simulateurs": "المحاكيات الأخرى",
+  "Nouveau": "جديد",
+  "Enregistrez vos simulations dans votre espace personnel sécurisé.": "احفظ محاكاتك في فضائك الشخصي الآمن.",
+  "Créer mon espace": "أنشئ فضائي",
+  "(nouvel onglet)": "(علامة تبويب جديدة)",
+  "Du même auteur · gratuits et installables": "من نفس المؤلف · مجانية وقابلة للتثبيت",
+  "Orbite : salaire, crédit, impôt et retraite en Tunisie, au même endroit.": "Orbite: الراتب والقرض والضريبة والتقاعد في تونس، في مكان واحد.",
+  "Découvrir Orbite": "اكتشف Orbite",
+  "Orbite : capacité d'emprunt en Tunisie": "Orbite: قدرة الاقتراض في تونس",
+  "Combien la banque peut vous prêter avec votre salaire, et votre dossier banque en PDF.": "كم يمكن للبنك أن يقرضك حسب راتبك، مع ملفك البنكي بصيغة PDF.",
+  "Simulateur Assurance Automobile": "محاكي تأمين السيارات",
+  "Économie d'impôt, montant optimal à investir et projection du capital.": "الوفر الضريبي، المبلغ الأمثل للاستثمار وإسقاط رأس المال.",
+  "Prime détaillée par garantie, offre imprimable et constat amiable.": "قسط مفصّل حسب كل ضمان، عرض قابل للطباعة ومعاينة ودية.",
+  "Assurance auto": "تأمين السيارات",
+  "Prime, offre et constat": "القسط والعرض والمعاينة",
+  "Calculateur de salaire brut ⇄ net": "حاسبة الأجر الخام ⇄ الصافي",
+  "CNSS ou CNRPS, IRPP et CSS : du brut au net et inversement.": "الصندوق الوطني للضمان الاجتماعي أو الصندوق الوطني للتقاعد والحيطة الاجتماعية، الضريبة على الدخل والمساهمة الاجتماعية التضامنية: من الخام إلى الصافي والعكس.",
+  "Salaire brut ⇄ net": "الأجر الخام ⇄ الصافي",
+  "Application développée par": "تطبيق من تطوير",
+  "Application développée par Mohamed Aziz Jaouadi : profil LinkedIn (nouvel onglet)": "تطبيق من تطوير محمد عزيز الجوادي: الملف الشخصي على لينكدإن (علامة تبويب جديدة)",
+  "Simulateurs du même auteur": "محاكيات من نفس المؤلف",
+  "Crédit": "القروض",
+  "CNSS ou CNRPS, impôt": "الضمان أو التقاعد، الضريبة",
   " (hors indemnité)": " (دون غرامة)",
   "%": "%",
   "% / an": "% / سنة",
@@ -8180,7 +8356,9 @@ var AR = {
       { nom: 'Rapport client', ico: 'award', fn: function () { preparerRapport(sc); } },
       { nom: 'Simulation guidée', ico: 'guide', fn: ouvrirGuide },
       { nom: 'Haute lisibilité', ico: 'globe', fn: basculerLisibilite },
-      { nom: 'Simulateur Assurance Vie et CEA', ico: 'shield', fn: function () { window.open('https://mohamed-ja.github.io/simulateur-assurance-vie/', '_blank', 'noopener'); } },
+      { nom: 'Simulateur Assurance Vie et CEA', ico: 'pousse', fn: function () { window.open('https://mohamed-ja.github.io/simulateur-assurance-vie/', '_blank', 'noopener'); } },
+      { nom: 'Simulateur Assurance Automobile', ico: 'voiture', fn: function () { window.open('https://mohamed-ja.github.io/simulateur-Assurance-Automobile/', '_blank', 'noopener'); } },
+      { nom: 'Calculateur de salaire brut ⇄ net', ico: 'calc', fn: function () { window.open('https://mohamed-ja.github.io/portail-rh/calculateur-salaire/', '_blank', 'noopener'); } },
       { nom: 'Exporter Excel', ico: 'sheet', fn: function () { exporterExcel(sc); } },
       { nom: 'Imprimer', ico: 'printer', fn: function () { imprimer(sc); } },
       { nom: 'QR code', ico: 'qr', fn: function () { ouvrirQR(sc); } },
@@ -8793,7 +8971,7 @@ var AR = {
       var pc = r.C / (r.C + r.totI) * 100;
       ov.innerHTML =
         '<div class="pr-haut">' +
-          '<div class="pr-marque">' + (agence.logo ? '<img src="' + echapper(agence.logo) + '" alt="" width="' + agence.logoL + '" height="' + agence.logoH + '">' : '<span class="brand-mark">' + ico('trend') + '</span>') +
+          '<div class="pr-marque">' + (agence.logo ? '<img src="' + echapper(agence.logo) + '" alt="" width="' + agence.logoL + '" height="' + agence.logoH + '">' : '<span class="brand-mark">' + ico('amort') + '</span>') +
             '<div><strong>' + echapper(agence.nom || t('Simulateur de crédit')) + '</strong><small>' + echapper(e.client.nom ? t('Étude préparée pour {n}', { n: e.client.nom }) : t('Votre projet de crédit')) + '</small></div></div>' +
           '<div class="pr-ctrl">' + (cles.length > 1 ? cles.map(function (k, i) { return '<button type="button" class="pr-sc" data-i="' + i + '" aria-pressed="' + (i === idx) + '">' + echapper(t('Scénario {n}', { n: scenarios[k].nom })) + '</button>'; }).join('') : '') +
             '<button type="button" class="btn btn-ghost btn-icon pr-x" data-pr-fermer aria-label="' + echapper(t('Quitter la présentation')) + '">' + ico('x') + '</button></div>' +
@@ -9948,8 +10126,14 @@ var AR = {
         groupeHtml('dossier', 'Dossier et documents', DOSSIER.map(function (o) { return itemHtml(o, 'action'); }).join(''), g.dossier, false) +
       '</nav>' +
       '<a class="nl-item nl-av" href="https://mohamed-ja.github.io/simulateur-assurance-vie/" target="_blank" rel="noopener" data-tip="' + echapper(t('Simulateur Assurance Vie et CEA')) + '">' +
-        '<span class="nl-ico nl-av-ico" aria-hidden="true"><svg class="av-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="av-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#c026d3"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#av-g2)"/><g fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 54s16-8 16-20V20l-16-6-16 6v14c0 12 16 20 16 20z"/><path d="m25 33 5 5 9-9"/></g></svg></span>' +
+        '<span class="nl-ico nl-av-ico" aria-hidden="true"><svg class="av-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="av-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#c026d3"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#av-g2)"/><g fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(32 32) scale(2.3) translate(-12 -12.5)"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></g></svg></span>' +
         '<span class="nl-txt"><b>' + echapper(t('Assurance vie')) + '</b><small>' + echapper(t('CEA, épargne et impôt')) + '</small></span>' + ico('externe', 'ico-sm nl-av-fl') + '</a>' +
+      '<a class="nl-item nl-av" href="https://mohamed-ja.github.io/simulateur-Assurance-Automobile/" target="_blank" rel="noopener" data-tip="' + echapper(t('Simulateur Assurance Automobile')) + '">' +
+        '<span class="nl-ico nl-av-ico" aria-hidden="true"><svg class="av-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="av-g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f5bea"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#av-g3)"/><g fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(32 32) scale(2.35) translate(-12 -12.5)"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></g></svg></span>' +
+        '<span class="nl-txt"><b>' + echapper(t('Assurance auto')) + '</b><small>' + echapper(t('Prime, offre et constat')) + '</small></span>' + ico('externe', 'ico-sm nl-av-fl') + '</a>' +
+      '<a class="nl-item nl-av" href="https://mohamed-ja.github.io/portail-rh/calculateur-salaire/" target="_blank" rel="noopener" data-tip="' + echapper(t('Calculateur de salaire brut ⇄ net')) + '">' +
+        '<span class="nl-ico nl-av-ico" aria-hidden="true"><svg class="av-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="av-g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d9488"/><stop offset=".6" stop-color="#0891b2"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#av-g4)"/><g fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(32 32) scale(2.4) translate(-12 -12)"><path d="M4 9h14l-3.5-3.5"/><path d="M20 15H6l3.5 3.5"/></g></svg></span>' +
+        '<span class="nl-txt"><b>' + echapper(t('Salaire brut ⇄ net')) + '</b><small>' + echapper(t('CNSS ou CNRPS, impôt')) + '</small></span>' + ico('externe', 'ico-sm nl-av-fl') + '</a>' +
       '<div class="nl-pied"><button type="button" class="nl-item" id="btnLisible" aria-pressed="' + document.documentElement.classList.contains('lisible') + '" data-tip="' + echapper(t('Haute lisibilité')) + '">' +
         '<span class="nl-ico" aria-hidden="true">' + ico('globe') + '</span><span class="nl-txt">' + echapper(t('Haute lisibilité')) + '</span><span class="nl-bascule" aria-hidden="true"></span></button>' +
         '<button type="button" class="nl-item nl-replier" data-nav-replier data-tip="' + echapper(t('Déplier le panneau')) + '">' +
