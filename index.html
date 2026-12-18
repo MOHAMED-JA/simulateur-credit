@@ -2630,6 +2630,17 @@ html[dir="rtl"] { --nl-dx: 4px; }
   .coque > .page { margin: 0 !important; border-radius: 0 !important; background: none !important; }
   .revele { filter: none !important; }
 }
+
+/* Panneau : barre de défilement visible, côté début, pour ne pas couper l'onglet */
+@media screen and (min-width: 900px) {
+  .nl-defile { direction: rtl; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.28) transparent; padding-inline-start: 0; }
+  html[dir="rtl"] .nl-defile { direction: ltr; }
+  .nl-defile > * { direction: ltr; }
+  html[dir="rtl"] .nl-defile > * { direction: rtl; }
+  .nl-defile::-webkit-scrollbar { display: block; width: 6px; }
+  .nl-defile::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.28); border-radius: 99px; }
+  .nl-defile::-webkit-scrollbar-track { background: transparent; }
+}
 </style>
 
 <!-- Bibliothèques : Excel (SheetJS), graphiques (Chart.js), PDF (jsPDF + autoTable), QR code (qrcode-generator).
@@ -10225,8 +10236,9 @@ var AR = {
     { cle: 'agence', nom: 'Agence et paramètres', ico: 'building', fn: function () { ouvrirAgence(); } }
   ];
 
+  var GROUPES_ACCORDEON = ['outils', 'dossier', 'autres'];
   function groupesOuverts() {
-    var g = { simulation: true, outils: true, dossier: true, autres: true };
+    var g = { simulation: true, outils: true, dossier: false, autres: false };
     try { var b = JSON.parse(stock.lire(CLE_NAV_GROUPES, 'null')); if (b && typeof b === 'object') Object.keys(g).forEach(function (k) { if (typeof b[k] === 'boolean') g[k] = b[k]; }); } catch (e) { /* valeurs par défaut */ }
     return g;
   }
@@ -10247,6 +10259,9 @@ var AR = {
     var aside = $('#nav-lat');
     if (!aside) return;
     var g = groupesOuverts();
+    /* Un seul groupe secondaire ouvert à la fois, pour que le panneau tienne à l'écran */
+    var vu = false;
+    GROUPES_ACCORDEON.forEach(function (k) { if (g[k] && vu) g[k] = false; if (g[k]) vu = true; });
     aside.setAttribute('aria-label', t('Rubriques'));
     aside.innerHTML =
       '<div class="nl-tete-tiroir"><strong>' + echapper(t('Rubriques')) + '</strong>' +
@@ -10324,7 +10339,7 @@ var AR = {
     });
     observerSections();
     placerIndicateur();
-    majBordsNav();
+    ajusterHauteurNav();
   }
 
   function observerSections() {
@@ -10350,6 +10365,19 @@ var AR = {
     if (b) b.classList.add('choisi');
   }
   /* Fondus en haut et en bas quand d'autres rubriques sont hors de vue */
+  var hauteurNavPrevue = false;
+  function ajusterHauteurNav() {
+    hauteurNavPrevue = false;
+    var a = $('#nav-lat');
+    if (!a || mqTiroir.matches) { if (a) a.style.height = ''; return; }
+    var haut = Math.max(0, a.getBoundingClientRect().top);
+    a.style.height = Math.max(240, window.innerHeight - haut) + 'px';
+    majBordsNav();
+  }
+  function prevoirHauteurNav() { if (!hauteurNavPrevue) { hauteurNavPrevue = true; requestAnimationFrame(ajusterHauteurNav); } }
+  window.addEventListener('scroll', prevoirHauteurNav, { passive: true });
+  window.addEventListener('resize', prevoirHauteurNav);
+
   function majBordsNav() {
     var d = $('#nav-lat .nl-defile');
     if (!d) return;
@@ -10489,6 +10517,14 @@ var AR = {
         gr.dataset.ouvert = String(ouvert);
         b.setAttribute('aria-expanded', String(ouvert));
         var etat = groupesOuverts(); etat[gr.dataset.groupe] = ouvert;
+        if (ouvert && GROUPES_ACCORDEON.indexOf(gr.dataset.groupe) >= 0) {
+          GROUPES_ACCORDEON.forEach(function (k) {
+            if (k === gr.dataset.groupe) return;
+            etat[k] = false;
+            var autre = $('.nl-groupe[data-groupe="' + k + '"]', aside);
+            if (autre && autre.dataset.ouvert === 'true') { autre.dataset.ouvert = 'false'; $('.nl-titre', autre).setAttribute('aria-expanded', 'false'); }
+          });
+        }
         stock.ecrire(CLE_NAV_GROUPES, JSON.stringify(etat));
         setTimeout(function () { placerIndicateur(); majBordsNav(); }, 400);
         return;
