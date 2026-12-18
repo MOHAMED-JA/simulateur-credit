@@ -45,3 +45,7 @@ La couche finale « Banque sobre : couche finale », en fin de feuille de style,
 - **Onglet** : la rubrique en cours est un onglet de la couleur de la feuille, collé à elle par deux coins concaves (`--onglet-r`). Il est tenu par ses deux bords : le bord qui mène part vite (240 ms), l'autre suit (520 ms), ce qui l'étire pendant le trajet.
 - **Mise au point** : les blocs qui apparaissent, le changement de scénario et la section atteinte depuis la navigation passent du flou au net (360 à 640 ms).
 - Sur téléphone, le tiroir garde le style clair. Le mode « mouvement réduit » coupe flous et étirements.
+
+## Les autres simulateurs
+
+Un seul bloc de renvoi, en bas de page (`.apps`) : titre, ligne d'auteur avec lien LinkedIn, puis une liste encadrée d'une ligne par application (logo 36 px, nom, description sur deux lignes au plus, flèche). Quatre colonnes à partir de 1100 px, une colonne en dessous. Pas d'autre rappel des applications dans le panneau ni dans le pied de page.
