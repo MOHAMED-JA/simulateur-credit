@@ -2497,6 +2497,20 @@ dialog.dlg::backdrop { background: rgba(8, 14, 22, 0.48); -webkit-backdrop-filte
 .empty h3 { font-size: 17px; font-weight: 700; }
 .empty p { font-size: 14px; }
 
+/* Panneau : fondus quand des rubriques sont hors de vue */
+.nl-defile.cache-bas { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent); }
+.nl-defile.cache-haut { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40px); mask-image: linear-gradient(to bottom, transparent, #000 40px); }
+.nl-defile.cache-haut.cache-bas { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 48px), transparent); }
+.nl-groupe[data-groupe="autres"] .nl-liste { gap: 0; padding-top: 4px; }
+/* Outil ou document ouvert depuis le panneau : repère visible */
+#nav-lat .nl-item.choisi { color: var(--text); background: var(--primary-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 35%, transparent); }
+#nav-lat .nl-item.choisi .nl-ico { color: var(--primary); }
+#nav-lat .nl-item.choisi::before { content: ""; position: absolute; inset-inline-start: 0; top: 9px; bottom: 9px; width: 3px; border-radius: 3px; background: var(--primary); }
+/* Rubrique en cours : libellé en gras */
+.nl-liste.espion > .nl-item[aria-current="true"] .nl-txt { font-weight: 700; }
+/* Rubriques indisponibles (pas encore de calcul) : lisibles, mais en retrait */
+.nl-item[aria-disabled="true"] { opacity: 0.62; }
+
 /* =====================================================================
    Cadre (écran large) : la navigation est posée sur un fond vert sapin,
    le contenu sur une feuille claire. La rubrique en cours forme un
@@ -4147,7 +4161,7 @@ var AR = {
       if (ferme) return;
       ferme = true;
       if (o.surFermeture) o.surFermeture(valeur);
-      var fin = function () { if (dlg.open) dlg.close(); if (dlg.parentNode) dlg.parentNode.removeChild(dlg); };
+      var fin = function () { if (dlg.open) dlg.close(); if (dlg.parentNode) dlg.parentNode.removeChild(dlg); document.dispatchEvent(new CustomEvent('dialogue-ferme')); };
       if (mouvementReduit.matches) { fin(); return; }
       dlg.classList.add('fermeture');
       setTimeout(fin, 170);
@@ -10212,7 +10226,7 @@ var AR = {
   ];
 
   function groupesOuverts() {
-    var g = { simulation: true, outils: true, dossier: true };
+    var g = { simulation: true, outils: true, dossier: true, autres: true };
     try { var b = JSON.parse(stock.lire(CLE_NAV_GROUPES, 'null')); if (b && typeof b === 'object') Object.keys(g).forEach(function (k) { if (typeof b[k] === 'boolean') g[k] = b[k]; }); } catch (e) { /* valeurs par défaut */ }
     return g;
   }
@@ -10244,8 +10258,7 @@ var AR = {
         groupeHtml('simulation', 'Simulation', SECTIONS.map(function (s) { return itemHtml(s, 'ancre'); }).join(''), g.simulation, true) +
         groupeHtml('outils', 'Outils', OUTILS.map(function (o) { return itemHtml(o, 'outil'); }).join(''), g.outils, false) +
         groupeHtml('dossier', 'Dossier et documents', DOSSIER.map(function (o) { return itemHtml(o, 'action'); }).join(''), g.dossier, false) +
-      '</nav>' +
-      '<a class="nl-item nl-av" href="https://mohamed-ja.github.io/simulateur-assurance-vie/" target="_blank" rel="noopener" data-tip="' + echapper(t('Simulateur Assurance Vie et CEA')) + '">' +
+        groupeHtml('autres', 'Les autres simulateurs', '<a class="nl-item nl-av" href="https://mohamed-ja.github.io/simulateur-assurance-vie/" target="_blank" rel="noopener" data-tip="' + echapper(t('Simulateur Assurance Vie et CEA')) + '">' +
         '<span class="nl-ico nl-av-ico" aria-hidden="true"><svg class="av-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="av-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#c026d3"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#av-g2)"/><g fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(32 32) scale(2.3) translate(-12 -12.5)"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></g></svg></span>' +
         '<span class="nl-txt"><b>' + echapper(t('Assurance vie')) + '</b><small>' + echapper(t('CEA, épargne et impôt')) + '</small></span>' + ico('externe', 'ico-sm nl-av-fl') + '</a>' +
       '<a class="nl-item nl-av" href="https://mohamed-ja.github.io/simulateur-Assurance-Automobile/" target="_blank" rel="noopener" data-tip="' + echapper(t('Simulateur Assurance Automobile')) + '">' +
@@ -10253,7 +10266,8 @@ var AR = {
         '<span class="nl-txt"><b>' + echapper(t('Assurance auto')) + '</b><small>' + echapper(t('Prime, offre et constat')) + '</small></span>' + ico('externe', 'ico-sm nl-av-fl') + '</a>' +
       '<a class="nl-item nl-av" href="https://mohamed-ja.github.io/portail-rh/calculateur-salaire/" target="_blank" rel="noopener" data-tip="' + echapper(t('Calculateur de salaire brut ⇄ net')) + '">' +
         '<span class="nl-ico nl-av-ico" aria-hidden="true"><svg class="av-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="av-g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d9488"/><stop offset=".6" stop-color="#0891b2"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#av-g4)"/><g fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(32 32) scale(2.4) translate(-12 -12)"><path d="M4 9h14l-3.5-3.5"/><path d="M20 15H6l3.5 3.5"/></g></svg></span>' +
-        '<span class="nl-txt"><b>' + echapper(t('Salaire brut ⇄ net')) + '</b><small>' + echapper(t('CNSS ou CNRPS, impôt')) + '</small></span>' + ico('externe', 'ico-sm nl-av-fl') + '</a>' +
+        '<span class="nl-txt"><b>' + echapper(t('Salaire brut ⇄ net')) + '</b><small>' + echapper(t('CNSS ou CNRPS, impôt')) + '</small></span>' + ico('externe', 'ico-sm nl-av-fl') + '</a>', g.autres, false) +
+      '</nav>' +
       '<div class="nl-pied"><button type="button" class="nl-item" id="btnLisible" aria-pressed="' + document.documentElement.classList.contains('lisible') + '" data-tip="' + echapper(t('Haute lisibilité')) + '">' +
         '<span class="nl-ico" aria-hidden="true">' + ico('globe') + '</span><span class="nl-txt">' + echapper(t('Haute lisibilité')) + '</span><span class="nl-bascule" aria-hidden="true"></span></button>' +
         '<button type="button" class="nl-item nl-replier" data-nav-replier data-tip="' + echapper(t('Déplier le panneau')) + '">' +
@@ -10310,6 +10324,7 @@ var AR = {
     });
     observerSections();
     placerIndicateur();
+    majBordsNav();
   }
 
   function observerSections() {
@@ -10329,6 +10344,28 @@ var AR = {
     });
   }
 
+  /* Repère la rubrique d'outil ou de dossier choisie */
+  function marquerChoisi(b) {
+    $$('#nav-lat .nl-item.choisi').forEach(function (x) { if (x !== b) x.classList.remove('choisi'); });
+    if (b) b.classList.add('choisi');
+  }
+  /* Fondus en haut et en bas quand d'autres rubriques sont hors de vue */
+  function majBordsNav() {
+    var d = $('#nav-lat .nl-defile');
+    if (!d) return;
+    d.classList.toggle('cache-haut', d.scrollTop > 2);
+    d.classList.toggle('cache-bas', d.scrollTop + d.clientHeight < d.scrollHeight - 2);
+  }
+  /* Garde la rubrique en cours visible dans le panneau */
+  function montrerCourant() {
+    var d = $('#nav-lat .nl-defile'), b = $('#nav-lat .nl-liste [aria-current="true"]');
+    if (!d || !b || b.hidden || mqTiroir.matches) return;
+    var rd = d.getBoundingClientRect(), rb = b.getBoundingClientRect(), marge = 36, dy = 0;
+    if (rb.top < rd.top + marge) dy = rb.top - rd.top - marge;
+    else if (rb.bottom > rd.bottom - marge) dy = rb.bottom - rd.bottom + marge;
+    if (dy) d.scrollTo({ top: d.scrollTop + dy, behavior: mouvementReduit.matches ? 'auto' : 'smooth' });
+  }
+
   function choisirCourant() {
     var meilleur = null, score = 0;
     SECTIONS.forEach(function (s) { var v = nav.visibles[s.cle] || 0; if (v > score) { score = v; meilleur = s.cle; } });
@@ -10342,6 +10379,7 @@ var AR = {
         if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
       });
       placerIndicateur();
+      montrerCourant();
     }
   }
 
@@ -10452,14 +10490,21 @@ var AR = {
         b.setAttribute('aria-expanded', String(ouvert));
         var etat = groupesOuverts(); etat[gr.dataset.groupe] = ouvert;
         stock.ecrire(CLE_NAV_GROUPES, JSON.stringify(etat));
-        setTimeout(placerIndicateur, 400);
+        setTimeout(function () { placerIndicateur(); majBordsNav(); }, 400);
         return;
       }
       if (b.dataset.navAncre) { allerA(b.dataset.navAncre); return; }
       var o = b.dataset.navOutil ? OUTILS.filter(function (x) { return x.cle === b.dataset.navOutil; })[0]
         : (b.dataset.navAction ? DOSSIER.filter(function (x) { return x.cle === b.dataset.navAction; })[0] : null);
-      if (o) { fermerTiroir(true); bulleNav(b, false); setTimeout(o.fn, mqTiroir.matches ? 200 : 0); }
+      if (o) { marquerChoisi(b); fermerTiroir(true); bulleNav(b, false); setTimeout(o.fn, mqTiroir.matches ? 200 : 0); }
     });
+    $('.nl-defile', aside).addEventListener('scroll', majBordsNav, { passive: true });
+    aside.addEventListener('transitionend', function (ev) { if (ev.target.classList && ev.target.classList.contains('nl-corps')) majBordsNav(); });
+    window.addEventListener('resize', majBordsNav);
+    /* La rubrique choisie reste marquée tant que sa fenêtre est ouverte */
+    var finChoix = function () { setTimeout(function () { if (!document.querySelector('dialog[open]')) marquerChoisi(null); }, 0); };
+    document.addEventListener('dialogue-ferme', finChoix);
+    document.addEventListener('close', function (ev) { if (ev.target && ev.target.tagName === 'DIALOG') finChoix(); }, true);
     aside.addEventListener('pointerover', function (ev) { var b = ev.target.closest('.nl-item, .nl-resume'); if (b && aside.classList.contains('rail')) bulleNav(b, true); });
     aside.addEventListener('pointerout', function (ev) { var b = ev.target.closest('.nl-item, .nl-resume'); if (b && !b.contains(ev.relatedTarget)) bulleNav(b, false); });
     aside.addEventListener('focusin', function (ev) { var b = ev.target.closest('.nl-item, .nl-resume'); if (b && aside.classList.contains('rail') && ev.target.matches(':focus-visible')) bulleNav(b, true); });
