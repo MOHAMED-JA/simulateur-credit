@@ -1660,7 +1660,7 @@ html[dir="rtl"] .nl-bulle { transform: translateX(4px); }
     opacity: 0; visibility: hidden; transition: opacity 360ms var(--ease), visibility 0s linear 360ms;
   }
   .nl-fond.on { opacity: 1; visibility: visible; transition: opacity 360ms var(--ease), visibility 0s; }
-  :root[data-theme="dark"] .nav-lat { background: #15131f; }
+  :root[data-theme="dark"] .nav-lat { background: #121a23; }
 }
 .nl-tete-tiroir { display: none; }
 @media (max-width: 899px) {
@@ -2496,6 +2496,126 @@ dialog.dlg::backdrop { background: rgba(8, 14, 22, 0.48); -webkit-backdrop-filte
 .empty-art .ea-chip { fill: var(--primary-soft); }
 .empty h3 { font-size: 17px; font-weight: 700; }
 .empty p { font-size: 14px; }
+
+/* =====================================================================
+   Cadre (écran large) : la navigation est posée sur un fond vert sapin,
+   le contenu sur une feuille claire. La rubrique en cours forme un
+   onglet de la couleur de la feuille, relié à elle par deux coins
+   concaves ; il glisse d'une rubrique à l'autre en s'étirant.
+   ===================================================================== */
+:root {
+  --cadre: #0d2a21; --cadre-txt: #eaf3ef; --cadre-txt-2: rgba(234, 243, 239, 0.76); --cadre-muted: rgba(234, 243, 239, 0.52);
+  --cadre-ligne: rgba(255, 255, 255, 0.1); --cadre-verre: rgba(255, 255, 255, 0.06); --cadre-verre-2: rgba(255, 255, 255, 0.1);
+  --cadre-accent: #6fd2a6;
+  --feuille: var(--bg); --encre-feuille: var(--text); --accent-feuille: var(--primary);
+  --onglet-r: 14px; --marge-feuille: 12px;
+}
+:root[data-theme="dark"] { --cadre: #0b1f18; --cadre-verre: rgba(255, 255, 255, 0.045); --cadre-verre-2: rgba(255, 255, 255, 0.08); --cadre-ligne: rgba(255, 255, 255, 0.08); }
+@media screen and (min-width: 900px) {
+  html, body { background: var(--cadre); }
+  .topbar, .nav-lat {
+    --text: var(--cadre-txt); --text-2: var(--cadre-txt-2); --muted: var(--cadre-muted);
+    --border: var(--cadre-ligne); --border-strong: rgba(255, 255, 255, 0.16);
+    --surface: var(--cadre-verre); --surface-2: var(--cadre-verre); --surface-3: var(--cadre-verre-2);
+    --track: rgba(255, 255, 255, 0.14); --kpi-fort: var(--cadre-verre);
+    --primary: var(--cadre-accent); --primary-soft: rgba(111, 210, 166, 0.12); --ring: rgba(111, 210, 166, 0.45); --on-primary: #06140f;
+    color: var(--text);
+  }
+  /* Barre supérieure : partie du cadre */
+  .topbar { background: var(--cadre); border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .brand-mark { background: var(--cadre-verre-2); box-shadow: inset 0 0 0 1px var(--cadre-ligne); }
+  .brand-mark svg { stroke: #fff; }
+  .topbar .btn-quiet, .topbar .btn-ghost { color: var(--text-2); background: transparent; border-color: var(--cadre-ligne); }
+  .topbar .btn-quiet { border-color: transparent; }
+  @media (hover: hover) and (pointer: fine) { .topbar .btn-quiet:hover, .topbar .btn-ghost:hover { color: #fff; background: var(--cadre-verre-2); } }
+  .topbar kbd { color: var(--muted); background: var(--cadre-verre); border-color: var(--cadre-ligne); box-shadow: none; }
+  .topbar :focus-visible { outline-color: var(--cadre-accent); }
+
+  /* La feuille */
+  .coque > .page {
+    background: var(--feuille); border-radius: 20px;
+    margin: 0 var(--marge-feuille) var(--marge-feuille) 0;
+    padding-top: 20px;
+  }
+  html[dir="rtl"] .coque > .page { margin: 0 0 var(--marge-feuille) var(--marge-feuille); }
+
+  /* Panneau de navigation : bord de fin collé à la feuille */
+  .nav-lat, html[dir="rtl"] .nav-lat { padding-inline-end: 0; }
+  .nav-lat > :not(.nl-defile) { margin-inline-end: 12px; width: auto; }
+  .nl-defile { margin-inline-end: 0; padding-inline-end: 0; scrollbar-width: none; }
+  .nl-defile::-webkit-scrollbar { display: none; }
+  .nav-lat .nl-titre { width: calc(100% - 12px); }
+  .nav-lat .nl-liste:not(.espion) { padding-inline-end: 12px; }
+  .nav-lat .nl-liste.espion > .nl-item { width: calc(100% - 12px); }
+  .nav-lat .nl-groupe[data-ouvert="true"] .nl-liste.espion { overflow: clip; overflow-clip-margin: calc(var(--onglet-r) + 2px); }
+  .nav-lat .nl-pied { border-top-color: var(--cadre-ligne); }
+
+  /* Rubriques : pastilles de verre au survol */
+  .nav-lat .nl-item { color: var(--text-2); }
+  .nav-lat .nl-item .nl-ico { color: var(--muted); }
+  @media (hover: hover) and (pointer: fine) {
+    .nav-lat .nl-item:hover { color: #fff; background: var(--cadre-verre-2); }
+    .nav-lat .nl-item:hover .nl-ico { color: #fff; }
+    .nav-lat .nl-liste.espion > .nl-item[aria-current="true"]:hover { background: none; color: var(--encre-feuille); }
+    .nav-lat .nl-liste.espion > .nl-item[aria-current="true"]:hover .nl-ico { color: var(--accent-feuille); }
+  }
+  .nav-lat .nl-liste.espion > .nl-item[aria-current="true"] { color: var(--encre-feuille); }
+  .nav-lat .nl-liste.espion > .nl-item[aria-current="true"] .nl-ico { color: var(--accent-feuille); }
+  .nav-lat .nl-liste.espion > .nl-item[aria-current="true"] .nl-meta { color: var(--accent-feuille); }
+  .nav-lat .nl-liste.espion > .nl-item[aria-current="true"] { transition: color 260ms var(--ease) 80ms; }
+
+  /* L'onglet */
+  :root .nav-lat .nl-indic {
+    inset-inline: 0; background: var(--feuille); box-shadow: none;
+    border-radius: 12px; border-start-end-radius: 0; border-end-end-radius: 0;
+  }
+  .nav-lat .nl-indic::before, .nav-lat .nl-indic::after {
+    content: ""; position: absolute; inset-inline-end: 0; width: var(--onglet-r); height: var(--onglet-r); pointer-events: none;
+  }
+  .nav-lat .nl-indic::before { bottom: 100%; background: radial-gradient(circle at 0 0, transparent calc(var(--onglet-r) - 0.5px), var(--feuille) var(--onglet-r)); }
+  .nav-lat .nl-indic::after { top: 100%; background: radial-gradient(circle at 0 100%, transparent calc(var(--onglet-r) - 0.5px), var(--feuille) var(--onglet-r)); }
+  html[dir="rtl"] .nav-lat .nl-indic::before { background: radial-gradient(circle at 100% 0, transparent calc(var(--onglet-r) - 0.5px), var(--feuille) var(--onglet-r)); }
+  html[dir="rtl"] .nav-lat .nl-indic::after { background: radial-gradient(circle at 100% 100%, transparent calc(var(--onglet-r) - 0.5px), var(--feuille) var(--onglet-r)); }
+  .nav-lat .nl-progres { background: var(--cadre-accent); }
+
+  /* Résumé, raccourcis et simulateurs liés : verre sur le cadre */
+  .nav-lat .nl-resume { background: var(--cadre-verre); box-shadow: inset 0 0 0 1px var(--cadre-ligne); border: 0; }
+  :root[data-theme="dark"] .nav-lat .nl-resume { border: 0; }
+  .nav-lat .nl-resume.vide { background: none; box-shadow: none; border: 1px dashed rgba(255, 255, 255, 0.18); }
+  @media (hover: hover) and (pointer: fine) { .nav-lat .nl-resume:hover { background: var(--cadre-verre-2); } }
+  .nav-lat .nl-guide { color: var(--cadre-accent); background: rgba(111, 210, 166, 0.1); box-shadow: inset 0 0 0 1px rgba(111, 210, 166, 0.22); }
+  .nav-lat .nl-guide .nl-ico { color: var(--cadre-accent); }
+  @media (hover: hover) and (pointer: fine) { .nav-lat .nl-guide:hover { color: #fff; background: rgba(111, 210, 166, 0.16); } }
+  .nav-lat .nl-av { border-color: var(--cadre-ligne); }
+  .nav-lat .nl-av .nl-txt b { color: var(--cadre-txt); }
+  .nav-lat.rail .nl-av { border-color: transparent; }
+
+  /* Rail ⇄ panneau : les libellés reviennent en fondu */
+  .nav-lat:not(.rail) .nl-txt, .nav-lat:not(.rail) .nl-titre span { animation: nl-libelle 320ms var(--ease) both; }
+}
+@keyframes nl-libelle { from { opacity: 0; transform: translateX(var(--nl-dx, -4px)); } to { opacity: 1; transform: none; } }
+html[dir="rtl"] { --nl-dx: 4px; }
+
+/* Onglet : positionné par ses deux bords (top / bottom) pour pouvoir s'étirer */
+.nl-indic { height: auto; transform: none; }
+
+/* Mise au point : les contenus arrivent flous puis deviennent nets */
+.revele { opacity: 0; transform: translateY(8px); filter: blur(6px); }
+.revele.vu { opacity: 1; transform: none; filter: none; transition: opacity 420ms var(--ease), transform 420ms var(--ease), filter 420ms var(--ease); }
+.scenario { animation-name: mise-au-point; animation-duration: 380ms; }
+@keyframes mise-au-point { from { opacity: 0; transform: translateY(4px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+.scenario .cible-flash { animation: cible-net 640ms var(--ease); }
+@keyframes cible-net { 0% { filter: blur(5px); opacity: 0.55; } 100% { filter: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .revele, .revele.vu { filter: none; transition: none; }
+  .scenario, .scenario .cible-flash, .nav-lat .nl-txt, .nav-lat .nl-titre span { animation: none !important; }
+  .nl-indic { transition: none !important; }
+}
+@media print {
+  html, body { background: #fff !important; }
+  .coque > .page { margin: 0 !important; border-radius: 0 !important; background: none !important; }
+  .revele { filter: none !important; }
+}
 </style>
 
 <!-- Bibliothèques : Excel (SheetJS), graphiques (Chart.js), PDF (jsPDF + autoTable), QR code (qrcode-generator).
@@ -10231,9 +10351,21 @@ var AR = {
     var indic = $('.nl-indic', aside), prog = $('.nl-progres', aside);
     if (!indic) return;
     var actifB = $('.nl-liste [aria-current="true"]', aside);
-    if (!actifB || actifB.hidden) { indic.classList.remove('on'); if (prog) prog.style.height = '0px'; return; }
-    indic.style.transform = 'translateY(' + actifB.offsetTop + 'px)';
-    indic.style.height = actifB.offsetHeight + 'px';
+    if (!actifB || actifB.hidden) { indic.classList.remove('on'); nav.indicY = null; if (prog) prog.style.height = '0px'; return; }
+    /* L'onglet est tenu par ses deux bords : le bord qui mène part vite,
+       l'autre suit plus lentement, d'où l'étirement pendant le trajet. */
+    var liste = indic.parentNode, y = actifB.offsetTop, h = actifB.offsetHeight;
+    var haut = y, bas = Math.max(0, liste.clientHeight - y - h);
+    var prec = nav.indicY, deja = indic.classList.contains('on');
+    if (deja && prec != null && prec !== y && !mouvementReduit.matches) {
+      var descend = y > prec, vite = '240ms cubic-bezier(0.3, 0.9, 0.3, 1)', lent = '520ms cubic-bezier(0.22, 1, 0.36, 1)';
+      indic.style.transition = 'top ' + (descend ? lent : vite) + ', bottom ' + (descend ? vite : lent) + ', opacity 200ms ease';
+    } else if (!deja) {
+      indic.style.transition = 'opacity 200ms ease';
+    }
+    indic.style.top = haut + 'px';
+    indic.style.bottom = bas + 'px';
+    nav.indicY = y;
     indic.classList.add('on');
     if (prog) prog.style.height = Math.max(0, actifB.offsetTop + actifB.offsetHeight / 2 - 14) + 'px';
   }

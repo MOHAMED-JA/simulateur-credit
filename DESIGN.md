@@ -37,3 +37,11 @@ Identité visuelle du simulateur (refonte de décembre 2026). Elle remplace l'an
 - **Icônes** : trait de 2 px, sans pastille de couleur.
 
 La couche finale « Banque sobre : couche finale », en fin de feuille de style, neutralise les styles hérités.
+
+## Cadre et onglet (écran large, 900 px et plus)
+
+- **Cadre** : la barre supérieure et le panneau de navigation sont posés sur un vert sapin profond (`--cadre`, #0d2a21 ; #0b1f18 en sombre). Textes et filets y sont clairs (`--cadre-txt`, `--cadre-ligne`), l'accent devient `--cadre-accent` (#6fd2a6).
+- **Feuille** : le contenu (`.page`) est une feuille de la couleur du fond (`--feuille`), arrondie à 20 px, à 12 px du bord.
+- **Onglet** : la rubrique en cours est un onglet de la couleur de la feuille, collé à elle par deux coins concaves (`--onglet-r`). Il est tenu par ses deux bords : le bord qui mène part vite (240 ms), l'autre suit (520 ms), ce qui l'étire pendant le trajet.
+- **Mise au point** : les blocs qui apparaissent, le changement de scénario et la section atteinte depuis la navigation passent du flou au net (360 à 640 ms).
+- Sur téléphone, le tiroir garde le style clair. Le mode « mouvement réduit » coupe flous et étirements.
